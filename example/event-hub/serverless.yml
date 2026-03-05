@@ -1,0 +1,12 @@
+service: example-event-hub
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+
+custom: ${file(serverless/config.yml):custom}
+params: ${file(serverless/config.yml):params}
+
+resources:
+  - ${file(serverless/bus.yml)}
+  - ${file(serverless/kinesis.yml)}

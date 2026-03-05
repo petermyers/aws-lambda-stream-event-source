@@ -1,0 +1,10 @@
+custom:
+  subsys: example
+
+params:
+  default:
+    shardCount: 1
+  stg:
+    shardCount: 1
+  prd:
+    shardCount: 2

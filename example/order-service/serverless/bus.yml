@@ -1,0 +1,6 @@
+putEvents:
+  Effect: Allow
+  Action:
+    - events:PutEvents
+  Resource:
+    - ${env:BUS_ARN, cf:example-event-hub-${opt:stage}.busArn}

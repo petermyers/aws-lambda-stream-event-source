@@ -1,0 +1,68 @@
+service: example-order-service
+
+plugins:
+  - serverless-webpack
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  environment: ${file(serverless/config.yml):environment}
+  iam:
+    role:
+      statements:
+        - ${file(serverless/iam.yml):dynamodb}
+        - ${file(serverless/bus.yml):putEvents}
+
+custom: ${file(serverless/config.yml):custom}
+params: ${file(serverless/config.yml):params}
+
+package:
+  individually: true
+
+functions:
+  rest:
+    handler: src/rest/index.handle
+    events:
+      - http:
+          path: /{proxy+}
+          method: any
+          cors: ${file(serverless/apig.yml):cors}
+
+  listener:
+    handler: src/listener/index.handle
+    timeout: 55
+    events:
+      - stream:
+          type: kinesis
+          arn: ${env:STREAM_ARN, cf:example-event-hub-${opt:stage}.stream1Arn}
+          batchSize: 100
+          startingPosition: TRIM_HORIZON
+          filterPatterns:
+            - data:
+                type:
+                  - prefix: 'place-order'
+                  - prefix: 'add-item'
+                  - prefix: 'cancel-order'
+                  - prefix: 'ship-order'
+
+  trigger:
+    handler: src/trigger/index.handle
+    timeout: 55
+    events:
+      - stream:
+          type: dynamodb
+          arn: !GetAtt EntitiesTable.StreamArn
+          batchSize: 100
+          startingPosition: TRIM_HORIZON
+          filterPatterns:
+            - eventName:
+                - INSERT
+                - MODIFY
+              dynamodb:
+                NewImage:
+                  awsregion:
+                    S:
+                      - ${aws:region}
+
+resources:
+  - ${file(serverless/dynamodb.yml)}

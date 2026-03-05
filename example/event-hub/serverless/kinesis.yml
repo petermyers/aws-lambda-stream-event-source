@@ -1,0 +1,49 @@
+Resources:
+  Stream1:
+    Type: AWS::Kinesis::Stream
+    Properties:
+      Name: ${self:service}-${opt:stage}-s1
+      ShardCount: ${param:shardCount}
+
+  Stream1Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: PutRecordToStream
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - kinesis:PutRecord
+                  - kinesis:PutRecords
+                Resource: !GetAtt Stream1.Arn
+
+  Stream1Rule:
+    Type: AWS::Events::Rule
+    Properties:
+      EventBusName: !Ref Bus
+      EventPattern:
+        detail:
+          type:
+            - anything-but:
+                prefix: fault
+      Targets:
+        - Id: Stream1
+          Arn: !GetAtt Stream1.Arn
+          RoleArn: !GetAtt Stream1Role.Arn
+          KinesisParameters:
+            PartitionKeyPath: $.detail.partitionKey
+
+Outputs:
+  stream1Name:
+    Value: !Ref Stream1
+  stream1Arn:
+    Value: !GetAtt Stream1.Arn

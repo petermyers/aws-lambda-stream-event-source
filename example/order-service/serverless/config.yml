@@ -1,0 +1,11 @@
+custom:
+  subsys: example
+
+params:
+  default: {}
+
+environment:
+  ENTITY_TABLE_NAME: ${self:service}-${opt:stage}-entities
+  BUS_NAME: ${cf:example-event-hub-${opt:stage}.busName}
+  BUS_ARN: ${cf:example-event-hub-${opt:stage}.busArn}
+  STREAM_ARN: ${cf:example-event-hub-${opt:stage}.stream1Arn}

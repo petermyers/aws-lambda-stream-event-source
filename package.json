@@ -1,0 +1,75 @@
+{
+  "name": "aws-lambda-stream-event-source",
+  "version": "0.1.0",
+  "description": "Event sourcing extension for aws-lambda-stream",
+  "main": "./lib/index.js",
+  "files": [
+    "lib"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./*": "./lib/*.js"
+  },
+  "scripts": {
+    "build": "npm run clean && npm run compile",
+    "compile": "babel src --out-dir lib",
+    "clean": "rm -rf .nyc_output/ lib/ coverage/",
+    "test": "better-npm-run test",
+    "prepublishOnly": "npm run build"
+  },
+  "betterScripts": {
+    "test": {
+      "command": "nyc mocha --recursive \"./test/unit/**/*.test.js\"",
+      "env": {
+        "AWS_REGION": "us-west-2",
+        "NODE_ENV": "test",
+        "AWS_ACCESS_KEY_ID": "notarealaccesskeyid",
+        "AWS_SECRET_ACCESS_KEY": "notarealsecretaccesskey"
+      }
+    }
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-dynamodb": "3.x",
+    "@aws-sdk/lib-dynamodb": "3.x",
+    "aws-lambda-stream": "1.x",
+    "bluebird": "3.x",
+    "debug": "4.x",
+    "highland": "2.x",
+    "lodash": "4.x",
+    "uuid": "9.x"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.450.0",
+    "@aws-sdk/lib-dynamodb": "^3.450.0",
+    "@babel/cli": "^7.10.0",
+    "@babel/core": "^7.10.0",
+    "@babel/plugin-transform-runtime": "^7.10.0",
+    "@babel/preset-env": "^7.10.0",
+    "@babel/register": "^7.10.0",
+    "@babel/runtime": "^7.10.0",
+    "@smithy/node-http-handler": "^2.1.8",
+    "@smithy/service-error-classification": "^2.1.5",
+    "@smithy/util-retry": "^2.1.1",
+    "@smithy/util-stream": "^2.1.1",
+    "aws-lambda-stream": "^1.1.19",
+    "aws-sdk-client-mock": "^3.0.0",
+    "babel-eslint": "^10.0.0",
+    "babel-plugin-istanbul": "^5.2.0",
+    "better-npm-run": "^0.1.1",
+    "bluebird": "^3.7.1",
+    "chai": "^4.2.0",
+    "debug": "^4.1.1",
+    "eslint": "^6.7.0",
+    "eslint-config-airbnb-base": "^14.0.0",
+    "eslint-formatter-pretty": "^3.0.1",
+    "eslint-import-resolver-exports": "^1.0.0-beta.5",
+    "eslint-plugin-import": "^2.18.2",
+    "highland": "^2.13.5",
+    "lodash": "^4.17.15",
+    "mocha": "^10.2.0",
+    "nyc": "^14.1.1",
+    "sinon": "^17.0.1",
+    "sinon-chai": "^3.7.0",
+    "uuid": "^9.0.1"
+  }
+}

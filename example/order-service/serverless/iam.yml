@@ -1,0 +1,19 @@
+dynamodb:
+  Effect: Allow
+  Action:
+    - dynamodb:Query
+    - dynamodb:GetItem
+    - dynamodb:PutItem
+    - dynamodb:UpdateItem
+    - dynamodb:DeleteItem
+    - dynamodb:BatchWriteItem
+    - dynamodb:BatchGetItem
+    - dynamodb:DescribeTable
+    - dynamodb:DescribeStream
+    - dynamodb:GetRecords
+    - dynamodb:GetShardIterator
+    - dynamodb:ListStreams
+  Resource:
+    - !GetAtt EntitiesTable.Arn
+    - !Sub '${EntitiesTable.Arn}/index/*'
+    - !Sub '${EntitiesTable.Arn}/stream/*'
