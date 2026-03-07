@@ -7,6 +7,7 @@ import {
   defaultToEventTimestamp,
   defaultToReceivedTimestamp,
   projectHeadFields,
+  projectAllHeadFields,
 } from '../../../src/utils/transform';
 
 describe('utils/transform.js', () => {
@@ -63,6 +64,22 @@ describe('utils/transform.js', () => {
       const picker = projectHeadFields(['missing']);
       const result = picker({ name: 'Test' });
       expect(result).to.deep.equal({});
+    });
+  });
+
+  describe('projectAllHeadFields', () => {
+    it('should project all fields from state', () => {
+      const projector = projectAllHeadFields();
+      const result = projector({ name: 'Test', status: 'active', count: 5 });
+      expect(result).to.deep.equal({ name: 'Test', status: 'active', count: 5 });
+    });
+
+    it('should return a shallow copy, not the original reference', () => {
+      const projector = projectAllHeadFields();
+      const state = { name: 'Test' };
+      const result = projector(state);
+      expect(result).to.deep.equal(state);
+      expect(result).to.not.equal(state);
     });
   });
 });

@@ -456,7 +456,23 @@ const rule = {
 };
 ```
 
-### 8. End-to-End Flow
+### 8. Using projectAllHeadFields
+
+If you want to project the entire aggregate state onto the head record, use `projectAllHeadFields`:
+
+```js
+import { projectAllHeadFields } from 'aws-lambda-stream-event-source';
+
+const rule = {
+  id: 'order-place',
+  flavor: applyChange,
+  eventType: 'place-order',
+  aggregate: orderAggregate,
+  toHeadItem: projectAllHeadFields(),
+};
+```
+
+### 9. End-to-End Flow
 
 #### Synchronous (REST API)
 
@@ -608,6 +624,7 @@ Highland through-function sink for transact writes. Reads `uow.transactRequest`,
 | `defaultToEventTimestamp(uow)` | Returns `uow.event.timestamp \|\| Date.now()` |
 | `defaultToReceivedTimestamp(uow)` | Returns epoch millis from Kinesis `approximateArrivalTimestamp` |
 | `projectHeadFields(fields)` | Returns a `toHeadItem` function that picks specific fields |
+| `projectAllHeadFields()` | Returns a `toHeadItem` function that projects the entire state |
 | `CHANGE_DISCRIMINATOR` | `'change'` |
 | `CHANGE_PREFIX` | `'change'` |
 | `SNAPSHOT_DISCRIMINATOR` | `'snapshot'` |

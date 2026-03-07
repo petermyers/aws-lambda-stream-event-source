@@ -12,3 +12,5 @@ export const defaultToReceivedTimestamp = (uow) =>
   Math.floor(uow.record.kinesis.approximateArrivalTimestamp * 1000);
 
 export const projectHeadFields = (fields) => (newState) => pick(newState, fields);
+
+export const projectAllHeadFields = () => (newState) => ({ ...newState });
